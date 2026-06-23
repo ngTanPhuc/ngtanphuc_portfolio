@@ -1,26 +1,153 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@fontsource/jetbrains-mono";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-surface-dim: #e2e2e2;
+  --color-on-surface: #1b1b1b;
+  --color-on-surface-variant: #454558;
+  --color-primary: #0000ff;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e0e0ff;
+  --color-outline: #757589;
+  --color-outline-variant: #c5c4db;
+  --color-border: #000000;
+  --color-deep-navy: #000022;
+  --font-serif: "Playfair Display", "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f9f9f9;
+  color: #1b1b1b;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  color: #1b1b1b;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid #0000ff;
+  color: #0000ff;
+  background: transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #0000ff;
+  color: #ffffff;
+}
+
+.btn-primary {
+  background: #0000ff;
+  color: #ffffff;
+  border: 1px solid #0000ff;
+}
+
+.btn-primary:hover {
+  background: #ffffff;
+  color: #0000ff;
+}
+
+.block-shadow {
+  box-shadow: 4px 4px 0px #0000ff;
+}
+
+.block-shadow:hover {
+  box-shadow: 6px 6px 0px #0000ff;
+  transform: translate(-2px, -2px);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #000000;
+  border: 1px solid #000000;
+}
+
+.bento-cell {
+  background: #ffffff;
+  padding: 2rem;
+}
+
+.dithered-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #0000ff;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #757589;
+}
+
+.progress-bar {
+  height: 1px;
+  width: 100%;
+  background: #c5c4db;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #0000ff;
+  transition: width 1s ease;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #000000;
+}
+
+.projects-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.projects-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 0;
+}
+
+.projects-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #000000 transparent;
 }
